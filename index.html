@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motorcycle Lineup — 2025/2026 Showcase</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--black:#0a0a0a;--card:#131313;--border:#1a1a1a;--white:#eee;--gray:#888;--gray-d:#555;--gray-dd:#444}
+html{scroll-behavior:smooth}body{font-family:'Outfit',system-ui,sans-serif;background:var(--black);color:var(--white);overflow-x:hidden}
+::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-track{background:#0a0a0a}::-webkit-scrollbar-thumb{background:#333;border-radius:3px}
+a{text-decoration:none;color:inherit}img{display:block}button{cursor:pointer;font-family:'Outfit',sans-serif}
+@keyframes cardIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(10,10,10,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1440px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav-logo{font-family:'Bebas Neue';font-size:1.3rem;letter-spacing:.14em;color:#fff;cursor:pointer}
+.nav-tabs button{background:none;border:none;color:var(--gray-d);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:8px 20px;position:relative;transition:color .3s}
+.nav-tabs button.active{color:#fff}
+.nav-tabs button.active::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:50%;height:2px;background:#fff;border-radius:1px}
+
+/* BRAND BG */
+.brand-bg{position:fixed;inset:0;z-index:0;background-size:cover;background-position:center;opacity:0;transition:opacity .8s ease;pointer-events:none}
+.brand-bg.active{opacity:.07}
+.brand-wash{position:fixed;inset:0;z-index:0;opacity:0;transition:opacity .6s ease;pointer-events:none}
+.brand-wash.active{opacity:1}
+.vignette{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at center,transparent 20%,#0a0a0a 80%);pointer-events:none}
+
+/* CONTENT */
+.content{position:relative;z-index:1}
+.brand-hero{max-width:1440px;margin:0 auto;padding:40px 24px 0;animation:slideUp .5s ease both;display:none}
+.brand-hero.active{display:block}
+.brand-hero-name{font-family:'Bebas Neue';font-size:clamp(2.5rem,6vw,4.5rem);letter-spacing:.04em;line-height:1;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.brand-hero-tag{font-size:.8rem;color:var(--gray-d);font-weight:300;letter-spacing:.08em;margin-left:64px;margin-bottom:8px}
+.filters{max-width:1440px;margin:0 auto;padding:24px 24px 16px}
+.search-row{display:flex;align-items:center;gap:16px;margin-bottom:20px;animation:fadeIn .5s ease both}
+.search-box{position:relative;flex:1;max-width:480px}
+.search-box svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none}
+.search-box input{width:100%;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 16px 12px 42px;color:#ccc;font-size:.88rem;font-family:'Outfit';outline:none;transition:all .4s}
+.search-box input:focus{border-color:#333}
+.bike-count span{font-family:'Bebas Neue';font-size:1.1rem;color:#666;margin-right:4px;transition:color .4s}
+.pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{background:rgba(10,10,10,.6);color:var(--gray-d);border:1px solid #222;border-radius:4px;padding:6px 16px;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:all .3s;backdrop-filter:blur(8px)}
+.pill.active{border-color:transparent}
+
+/* BIKE CARDS */
+.brand-section{max-width:1440px;margin:0 auto;padding:40px 24px 24px}
+.brand-section-header{display:flex;align-items:flex-end;gap:16px;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.brand-section-name{font-family:'Bebas Neue';font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:.04em}
+.bike-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+@media(max-width:420px){.bike-grid{grid-template-columns:1fr}}
+.bike-card{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:all .4s ease,backdrop-filter .4s ease;opacity:0;transform:translateY(20px);animation:cardIn .5s ease forwards}
+.bike-card:hover{box-shadow:0 24px 60px rgba(0,0,0,.6);transform:translateY(-4px)}
+.bike-card.glass{background:rgba(19,19,19,.82);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2)}
+.bike-card-img{position:relative;overflow:hidden;background:#0d0d0d}
+.bike-card-img img{width:100%;height:260px;object-fit:cover;transition:transform .5s ease;opacity:.85}
+.bike-card:hover .bike-card-img img{transform:scale(1.03);opacity:1}
+.bike-card-img .overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.85) 0%,transparent 50%);z-index:1}
+.type-badge{position:absolute;top:8px;left:8px;z-index:2;font-size:.58rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;border-radius:3px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.06);backdrop-filter:blur(8px)}
+.new-badge{position:absolute;top:8px;right:8px;z-index:2;font-size:.55rem;font-weight:700;letter-spacing:.1em;padding:3px 8px;border-radius:3px;color:#fff}
+.bike-card-body{padding:16px 18px}
+.bike-name{font-family:'Bebas Neue';font-size:1.4rem;letter-spacing:.03em;line-height:1.1}
+.bike-year{font-size:.65rem;color:var(--gray-dd);letter-spacing:.08em;margin:3px 0 10px}
+.bike-desc{font-size:.78rem;color:#777;font-weight:300;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bike-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border)}
+.spec-val{font-family:'Bebas Neue';font-size:1.1rem;letter-spacing:.02em;text-align:center}
+.spec-val small{font-size:.6rem;color:var(--gray-d)}
+.spec-lbl{font-size:.5rem;color:var(--gray-dd);text-transform:uppercase;letter-spacing:.12em;text-align:center}
+.bike-price-row{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid var(--border)}
+.price-val{font-family:'Bebas Neue';font-size:1.15rem;letter-spacing:.02em}
+.price-lbl{font-size:.5rem;color:var(--gray-dd);text-transform:uppercase;letter-spacing:.1em}
+.detail-link{font-size:.6rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border:1px solid #2a2a2a;border-radius:3px;color:var(--gray-d);transition:all .3s}
+.bike-card:hover .detail-link{border-color:var(--gray);color:#fff}
+
+/* STATS PAGE */
+.stats-page{max-width:1440px;margin:0 auto;padding:40px 24px}
+.stats-title{font-family:'Bebas Neue';font-size:clamp(2rem,5vw,3.5rem);letter-spacing:.04em}
+.stats-sub{font-size:.85rem;color:var(--gray-d);font-weight:300;margin-bottom:32px}
+.stat-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:32px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px 18px}
+.stat-card-lbl{font-size:.55rem;color:var(--gray-dd);text-transform:uppercase;letter-spacing:.14em;margin-bottom:4px}
+.stat-card-val{font-family:'Bebas Neue';font-size:1.5rem;letter-spacing:.02em}
+.stats-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;align-items:center}
+.stats-filters .label{font-size:.65rem;color:var(--gray-dd);letter-spacing:.12em;text-transform:uppercase;margin-right:8px}
+.stats-filters select{background:#141414;border:1px solid #222;border-radius:3px;padding:5px 10px;color:var(--gray);font-size:.7rem;font-family:'Outfit';outline:none}
+.stats-filters input{background:#141414;border:1px solid #222;border-radius:3px;padding:5px 12px;color:#aaa;font-size:.75rem;width:160px;outline:none;font-family:'Outfit';margin-left:auto}
+.data-table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;background:#111}
+.data-table{width:100%;border-collapse:collapse;min-width:1000px}
+.data-table th{padding:10px 12px;text-align:left;font-size:.6rem;text-transform:uppercase;letter-spacing:.12em;color:var(--gray-d);font-weight:500;border-bottom:1px solid var(--border);cursor:pointer;user-select:none;white-space:nowrap;transition:color .2s}
+.data-table th:hover,.data-table th.active{color:#fff}
+.data-table td{padding:10px 12px;font-size:.78rem;border-bottom:1px solid var(--border);color:var(--gray);font-weight:300}
+.data-table tr.data-row:hover{background:#161616}
+.data-table tr.data-row{cursor:pointer;transition:background .2s}
+.data-table td:first-child{font-weight:500;color:#fff;white-space:nowrap}
+.brand-dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.stat-bar{height:4px;background:#222;border-radius:2px;overflow:hidden;width:60px;margin-top:2px}
+.stat-bar-fill{height:100%;border-radius:2px;transition:width .6s ease}
+.expanded-row td{padding:0!important;background:#0d0d0d;border-bottom:1px solid var(--border)}
+.expanded-inner{padding:20px 24px;display:grid;grid-template-columns:260px 1fr;gap:24px;animation:fadeIn .3s ease}
+.expanded-inner img{width:100%;height:180px;object-fit:cover;border-radius:6px;background:#111}
+.expanded-name{font-family:'Bebas Neue';font-size:1.6rem;letter-spacing:.03em}
+.expanded-desc{font-size:.8rem;color:#777;font-weight:300;margin:6px 0 16px;line-height:1.6}
+.expanded-specs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.expanded-spec{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:8px 10px}
+.expanded-spec-lbl{font-size:.5rem;color:var(--gray-dd);text-transform:uppercase;letter-spacing:.12em}
+.expanded-spec-val{font-size:.8rem;font-weight:500;margin-top:2px}
+.expanded-link{display:inline-block;margin-top:16px;font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:6px 16px;border-radius:4px;transition:all .3s}
+
+footer{border-top:1px solid var(--border);padding:32px 24px;text-align:center;color:#333;font-size:.7rem;letter-spacing:.05em}
+@media(max-width:768px){.bike-grid{grid-template-columns:1fr}.expanded-inner{grid-template-columns:1fr}.nav-tabs button{padding:8px 12px;font-size:.65rem}}
+@media(max-width:500px){.bike-grid{grid-template-columns:1fr}.bike-card-img img{height:200px}}
+</style>
+</head>
+<body>
+
+<nav><div class="nav-inner">
+  <div class="nav-logo" onclick="showPage('showcase');setBrand('All')">MOTORCYCLE LINEUP</div>
+  <div class="nav-tabs">
+    <button id="tab-showcase" class="active" onclick="showPage('showcase')">Showcase</button>
+    <button id="tab-stats" onclick="showPage('stats')">Stats & Compare</button>
+  </div>
+</div></nav>
+
+<!-- BRAND BACKGROUNDS -->
+<div id="bg-Indian" class="brand-bg" style="background-image:url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=1600&q=60')"></div>
+<div id="bg-Harley-Davidson" class="brand-bg" style="background-image:url('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=1600&q=60')"></div>
+<div id="bg-Triumph" class="brand-bg" style="background-image:url('https://images.unsplash.com/photo-1547549082-6bc09f2049ae?w=1600&q=60')"></div>
+<div id="bg-Honda" class="brand-bg" style="background-image:url('https://images.unsplash.com/photo-1633789242441-8a4206b77340?w=1600&q=60')"></div>
+<div id="bg-Kawasaki" class="brand-bg" style="background-image:url('https://images.unsplash.com/photo-1622547748225-3fc4abd2cde0?w=1600&q=60')"></div>
+<div id="brandWash" class="brand-wash"></div>
+<div class="vignette"></div>
+
+<div class="content">
+  <!-- SHOWCASE PAGE -->
+  <div id="page-showcase">
+    <div id="brandHero" class="brand-hero">
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:8px">
+        <div id="heroAccent" style="width:48px;height:3px;border-radius:2px"></div>
+        <span id="heroName" class="brand-hero-name"></span>
+      </div>
+      <p id="heroTag" class="brand-hero-tag"></p>
+    </div>
+    <div class="filters">
+      <div class="search-row">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="searchInput" placeholder="Search bikes, brands, styles..." oninput="render()">
+        </div>
+        <div style="font-size:.72rem;color:var(--gray-dd);letter-spacing:.06em;white-space:nowrap" class="bike-count"><span id="bikeCount">0</span> bikes</div>
+      </div>
+      <div class="pills" id="brandPills"></div>
+    </div>
+    <div id="showcaseContent"></div>
+  </div>
+
+  <!-- STATS PAGE -->
+  <div id="page-stats" style="display:none">
+    <div class="stats-page">
+      <h2 class="stats-title" style="animation:slideUp .6s ease both">Stats & Compare</h2>
+      <p class="stats-sub">Every spec, sortable by any column. Click a row to expand full details.</p>
+      <div id="statCards" class="stat-cards"></div>
+      <div class="stats-filters" id="statsFilters"></div>
+      <div class="data-table-wrap"><table class="data-table" id="dataTable"></table></div>
+    </div>
+  </div>
+</div>
+
+<footer>Motorcycle Lineup — 2025/2026 Showcase · All specs & prices from manufacturer websites · MSRP excludes destination, taxes & dealer fees</footer>
+
+<script>
+// ─── DATA ───
+const BIKES=[
+{id:1,brand:"Indian",model:"Scout Bobber",year:2026,style:"Bobber",engine:"1250cc V-Twin",engineCC:1250,hp:111,torque:82,weight:545,seat:25.9,fuel:3.4,price:12499,msrp:"$12,499",faired:false,abs:true,rideModes:true,cruise:true,traction:true,display:"4-inch",cooling:"Liquid",trans:"6-Speed",link:"https://www.indianmotorcycle.com/en-us/scout-motorcycles/scout-bobber/",img:"https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800&q=80&fit=crop",desc:"Blacked out front to back with chopped fenders and headlight nacelle. Solo bobber-style seat with slammed 2-inch suspension for an aggressive custom stance."},
+{id:2,brand:"Indian",model:"Chief Bobber Dark Horse",year:2026,style:"Bobber",engine:"1890cc V-Twin",engineCC:1890,hp:122,torque:128,weight:670,seat:25.6,fuel:3.3,price:18999,msrp:"$18,999",faired:false,abs:true,rideModes:true,cruise:true,traction:true,display:"4-inch",cooling:"Liquid",trans:"6-Speed",link:"https://www.indianmotorcycle.com/en-us/chief-motorcycles/chief-bobber/",img:"https://images.unsplash.com/photo-1609630875171-b1321377ee65?w=800&q=80&fit=crop",desc:"Welded steel tube frame with large headlight bucket and nacelle. Low solo seat with forward pegs and mini ape bars for a commanding ride position."},
+{id:3,brand:"Indian",model:"Scout Sixty Bobber",year:2026,style:"Bobber",engine:"999cc V-Twin",engineCC:999,hp:85,torque:65,weight:515,seat:25.2,fuel:3.4,price:9999,msrp:"$9,999",faired:false,abs:true,rideModes:false,cruise:false,traction:false,display:"Analog",cooling:"Liquid",trans:"5-Speed",link:"https://www.indianmotorcycle.com/en-us/scout-sixty-motorcycles/scout-sixty-bobber/",img:"https://images.unsplash.com/photo-1580310614729-ccd69652491d?w=800&q=80&fit=crop",desc:"The most accessible Scout with stripped-down blacked-out design and short bobber rear fender. A bike you ride into, not out of."},
+{id:4,brand:"Indian",model:"Sport Scout RT",year:2026,style:"Sport Cruiser",engine:"1250cc V-Twin",engineCC:1250,hp:111,torque:82,weight:545,seat:26.1,fuel:3.4,price:14999,msrp:"$14,999",faired:false,abs:true,rideModes:true,cruise:true,traction:true,display:"4-inch Touch",cooling:"Liquid",trans:"6-Speed",link:"https://www.indianmotorcycle.com/en-us/scout-motorcycles/",img:"https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=800&q=80&fit=crop",desc:"New for 2026 — aggressive and capable with factory-fitted locking rigid saddlebags and a sportier riding stance."},
+{id:5,brand:"Indian",model:"Super Scout",year:2026,style:"Cruiser",engine:"1250cc V-Twin",engineCC:1250,hp:111,torque:82,weight:560,seat:25.6,fuel:4.2,price:16999,msrp:"$16,999",faired:true,abs:true,rideModes:true,cruise:true,traction:true,display:"4-inch Touch",cooling:"Liquid",trans:"6-Speed",link:"https://www.indianmotorcycle.com/en-us/scout-motorcycles/",img:"https://images.unsplash.com/photo-1622185135505-2d795003994a?w=800&q=80&fit=crop",desc:"When the goal is to hit the open road, the Super Scout ensures no corners are cut. Full fairing and saddlebags on the Scout platform."},
+{id:10,brand:"Harley-Davidson",model:"Street Bob",year:2026,style:"Bobber",engine:"1923cc M-E 117",engineCC:1923,hp:103,torque:118,weight:635,seat:26.0,fuel:3.5,price:14999,msrp:"$14,999",faired:false,abs:true,rideModes:true,cruise:true,traction:true,display:"4-inch Analog",cooling:"Air/Oil",trans:"6-Speed",link:"https://www.harley-davidson.com/us/en/motorcycles/street-bob.html",img:"https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800&q=80&fit=crop",desc:"Mini ape-hanger bars, slim 3.5-gallon tank, and chopped rear fender. Custom bobber style straight from the factory with Milwaukee-Eight 117 power."},
+{id:11,brand:"Harley-Davidson",model:"Low Rider ST",year:2026,style:"Faired Cruiser",engine:"1923cc M-E 117 HO",engineCC:1923,hp:114,torque:128,weight:680,seat:27.1,fuel:5.0,price:23999,msrp:"$23,999",faired:true,abs:true,rideModes:true,cruise:true,traction:true,display:"4-inch Analog",cooling:"Air/Oil",trans:"6-Speed",link:"https://www.harley-davidson.com/us/en/motorcycles/low-rider-st.html",img:"https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?w=800&q=80&fit=crop",desc:"FXRT-inspired frame-mounted fairing with lockable saddlebags. Milwaukee-Eight 117 HO delivers 114 hp — West Coast club-style meets modern tech."},
+{id:12,brand:"Harley-Davidson",model:"Low Rider S",year:2026,style:"Performance Cruiser",engine:"1923cc M-E 117 HO",engineCC:1923,hp:114,torque:128,weight:660,seat:27.2,fuel:3.5,price:18999,msrp:"$18,999",faired:false,abs:true,rideModes:true,cruise:true,traction:true,display:"4-inch Analog",cooling:"Air/Oil",trans:"6-Speed",link:"https://www.harley-davidson.com/us/en/motorcycles/low-rider-s.html",img:"https://images.unsplash.com/photo-1571008887538-b36bb32f4571?w=800&q=80&fit=crop",desc:"Blacked-out trim with red performance accents and color-matched mini-fairing. Inverted 43mm fork maximizes lean angle for aggressive cornering."},
+{id:13,brand:"Harley-Davidson",model:"Fat Boy",year:2026,style:"Cruiser",engine:"1923cc M-E 117",engineCC:1923,hp:103,torque:118,weight:705,seat:26.3,fuel:5.0,price:22599,msrp:"$22,599",faired:false,abs:true,rideModes:true,cruise:true,traction:true,display:"4-inch Analog",cooling:"Air/Oil",trans:"6-Speed",link:"https://www.harley-davidson.com/us/en/motorcycles/fat-boy.html",img:"https://images.unsplash.com/photo-1590536439905-8fcb65e75f62?w=800&q=80&fit=crop",desc:"Iconic steamroller stance with Lakester disc wheels and bold chrome finishes. Milwaukee-Eight 117 Custom engine for serious power."},
+{id:14,brand:"Harley-Davidson",model:"Breakout",year:2026,style:"Chopper",engine:"1923cc M-E 117",engineCC:1923,hp:103,torque:118,weight:665,seat:26.2,fuel:3.5,price:22999,msrp:"$22,999",faired:false,abs:true,rideModes:true,cruise:true,traction:true,display:"4-inch Analog",cooling:"Air/Oil",trans:"6-Speed",link:"https://www.harley-davidson.com/us/en/motorcycles/breakout.html",img:"https://images.unsplash.com/photo-1525160354320-d8e92641c563?w=800&q=80&fit=crop",desc:"Long and lean profile with massive 240mm rear tire, 21-inch front wheel, and bobtail fender. The ultimate head-turning chopper."},
+{id:15,brand:"Harley-Davidson",model:"Sportster S",year:2026,style:"Sport",engine:"1252cc Rev Max",engineCC:1252,hp:121,torque:94,weight:502,seat:28.5,fuel:2.9,price:15999,msrp:"$15,999",faired:false,abs:true,rideModes:true,cruise:false,traction:true,display:"4-inch TFT",cooling:"Liquid",trans:"6-Speed",link:"https://www.harley-davidson.com/us/en/motorcycles/sportster-s.html",img:"https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?w=800&q=80&fit=crop",desc:"Liquid-cooled Revolution Max 1250T V-Twin with aggressive forward-leaning stance. A modern departure with 121 hp."},
+{id:16,brand:"Harley-Davidson",model:"Heritage Classic",year:2026,style:"Cruiser",engine:"1923cc M-E 117",engineCC:1923,hp:103,torque:118,weight:740,seat:26.0,fuel:5.0,price:19999,msrp:"$19,999",faired:false,abs:true,rideModes:true,cruise:true,traction:true,display:"4-inch Analog",cooling:"Air/Oil",trans:"6-Speed",link:"https://www.harley-davidson.com/us/en/motorcycles/heritage-classic.html",img:"https://images.unsplash.com/photo-1558980664-769d59546b3d?w=800&q=80&fit=crop",desc:"Looks like it rolled out of the 1950s but rides like a 2026 motorcycle. Leather saddlebags and windshield from the factory."},
+{id:17,brand:"Harley-Davidson",model:"Nightster",year:2026,style:"Sport",engine:"975cc Rev Max",engineCC:975,hp:89,torque:70,weight:481,seat:27.0,fuel:2.9,price:9999,msrp:"$9,999",faired:false,abs:true,rideModes:false,cruise:false,traction:true,display:"LCD",cooling:"Liquid",trans:"6-Speed",link:"https://www.harley-davidson.com/us/en/motorcycles/nightster.html",img:"https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?w=800&q=80&fit=crop",desc:"The lightest Harley at 481 lbs with a manageable 975cc engine. A great entry point for new riders at $9,999."},
+{id:20,brand:"Triumph",model:"Bonneville Bobber",year:2026,style:"Bobber",engine:"1200cc P-Twin",engineCC:1200,hp:77,torque:78,weight:546,seat:27.1,fuel:3.7,price:14795,msrp:"$14,795",faired:false,abs:true,rideModes:true,cruise:true,traction:true,display:"LCD",cooling:"Liquid",trans:"6-Speed",link:"https://www.triumphmotorcycles.com/motorcycles/classic/bonneville-bobber/",img:"https://images.unsplash.com/photo-1547549082-6bc09f2049ae?w=800&q=80&fit=crop",desc:"The original custom icon — stripped-back style, wire-spoke wheels, wide flat bars and distinctive hardtail-look cage. Updated with cornering ABS for 2026."},
+{id:21,brand:"Triumph",model:"Bonneville Speedmaster",year:2026,style:"Cruiser",engine:"1200cc P-Twin",engineCC:1200,hp:77,torque:78,weight:562,seat:27.5,fuel:3.7,price:14795,msrp:"$14,795",faired:false,abs:true,rideModes:true,cruise:true,traction:true,display:"LCD",cooling:"Liquid",trans:"6-Speed",link:"https://www.triumphmotorcycles.com/motorcycles/classic/bonneville/bonneville-speedmaster",img:"https://images.unsplash.com/photo-1558981852-426c6c22a060?w=800&q=80&fit=crop",desc:"Laid-back British custom cruiser with Bonneville soul. Two-up seat, pulled-back bars, and touring-friendly ergos with new wider seats for 2026."},
+{id:22,brand:"Triumph",model:"Rocket 3 Storm R",year:2026,style:"Power Cruiser",engine:"2458cc Triple",engineCC:2458,hp:180,torque:166,weight:700,seat:29.5,fuel:4.8,price:24995,msrp:"$24,995",faired:false,abs:true,rideModes:true,cruise:true,traction:true,display:"TFT Color",cooling:"Liquid",trans:"6-Speed",link:"https://www.triumphmotorcycles.com/motorcycles/rocket-3/rocket-3-storm",img:"https://images.unsplash.com/photo-1558980394-4c7c9299fe96?w=800&q=80&fit=crop",desc:"World's largest production motorcycle engine — 2,458cc triple producing 180 hp and 166 lb-ft of torque. Brembo Stylema brakes and Showa suspension."},
+{id:23,brand:"Triumph",model:"Rocket 3 Storm GT",year:2026,style:"GT Cruiser",engine:"2458cc Triple",engineCC:2458,hp:180,torque:166,weight:720,seat:29.5,fuel:4.8,price:27145,msrp:"$27,145",faired:true,abs:true,rideModes:true,cruise:true,traction:true,display:"TFT Color",cooling:"Liquid",trans:"6-Speed",link:"https://www.triumphmotorcycles.com/motorcycles/rocket-3/rocket-3-storm",img:"https://images.unsplash.com/photo-1596550568786-a25875fdfc4f?w=800&q=80&fit=crop",desc:"Touring-oriented with forward controls, pulled-back bars, passenger backrest, heated grips, and windscreen. Same monstrous 2,458cc triple."},
+{id:24,brand:"Triumph",model:"Speed Twin 1200",year:2026,style:"Roadster",engine:"1200cc P-Twin",engineCC:1200,hp:100,torque:81,weight:434,seat:31.2,fuel:3.7,price:13395,msrp:"$13,395",faired:false,abs:true,rideModes:true,cruise:true,traction:true,display:"LCD",cooling:"Liquid",trans:"6-Speed",link:"https://www.triumphmotorcycles.com/motorcycles/classic/speed-twin/speed-twin-1200",img:"https://images.unsplash.com/photo-1615172282427-fc5683ae14d2?w=800&q=80&fit=crop",desc:"The modern roadster with classic Bonneville DNA. 100 hp with aggressive styling, Brembo brakes, and a lightweight 434 lb package."},
+{id:30,brand:"Honda",model:"Rebel 1100",year:2026,style:"Cruiser",engine:"1083cc P-Twin",engineCC:1083,hp:81,torque:68,weight:487,seat:27.5,fuel:3.6,price:9599,msrp:"$9,599",faired:false,abs:true,rideModes:true,cruise:true,traction:true,display:"5-inch TFT",cooling:"Liquid",trans:"6-Speed",link:"https://powersports.honda.com/motorcycle/cruiser/rebel-1100",img:"https://images.unsplash.com/photo-1633789242441-8a4206b77340?w=800&q=80&fit=crop",desc:"Redefines the modern cruiser with Africa Twin-derived parallel-twin power. Low center of gravity, 43mm fork, and available DCT automatic transmission."},
+{id:31,brand:"Honda",model:"Rebel 1100T",year:2026,style:"Faired Cruiser",engine:"1083cc P-Twin",engineCC:1083,hp:81,torque:68,weight:520,seat:27.5,fuel:3.6,price:11499,msrp:"$11,499",faired:true,abs:true,rideModes:true,cruise:true,traction:true,display:"5-inch TFT",cooling:"Liquid",trans:"6-Speed",link:"https://powersports.honda.com/motorcycle/cruiser/rebel-1100",img:"https://images.unsplash.com/photo-1612810806563-4cb8265db55f?w=800&q=80&fit=crop",desc:"Rebel soul with bagger attitude. Batwing-style fairing, hard saddlebags, and Honda's legendary parallel-twin power for highway touring comfort."},
+{id:32,brand:"Honda",model:"Rebel 500",year:2026,style:"Cruiser",engine:"471cc P-Twin",engineCC:471,hp:46,torque:30,weight:408,seat:27.2,fuel:2.9,price:6299,msrp:"$6,299",faired:false,abs:true,rideModes:false,cruise:false,traction:false,display:"LCD",cooling:"Liquid",trans:"6-Speed",link:"https://powersports.honda.com/motorcycle/cruiser/rebel-500",img:"https://images.unsplash.com/photo-1609630875171-b1321377ee65?w=800&q=80&fit=crop",desc:"Honda's best-selling cruiser — approachable, comfortable, and affordable. Great for beginners stepping up or experienced riders seeking simplicity."},
+{id:33,brand:"Honda",model:"Rebel 300 E-Clutch",year:2026,style:"Entry Cruiser",engine:"286cc Single",engineCC:286,hp:27,torque:19,weight:364,seat:27.2,fuel:2.9,price:5199,msrp:"$5,199",faired:false,abs:true,rideModes:false,cruise:false,traction:false,display:"LCD",cooling:"Liquid",trans:"6-Speed E-Clutch",link:"https://powersports.honda.com/motorcycle/cruiser/rebel-300",img:"https://images.unsplash.com/photo-1558981285-6f0c94958bb6?w=800&q=80&fit=crop",desc:"Now with Honda E-Clutch automated clutch control for the ultimate beginner-friendly cruiser. Low seat, light weight, controllable power."},
+{id:40,brand:"Kawasaki",model:"Vulcan S",year:2026,style:"Sport Cruiser",engine:"649cc P-Twin",engineCC:649,hp:61,torque:46,weight:498,seat:27.8,fuel:3.7,price:7649,msrp:"$7,649",faired:false,abs:false,rideModes:false,cruise:false,traction:false,display:"Analog",cooling:"Liquid",trans:"6-Speed",link:"https://www.kawasaki.com/en-us/motorcycle/vulcan/sport-cruiser/vulcan-s",img:"https://images.unsplash.com/photo-1622547748225-3fc4abd2cde0?w=800&q=80&fit=crop",desc:"Not your average cruiser. Ninja 650-derived parallel-twin with ERGO-FIT adjustable ergonomics for a customized rider fit."},
+{id:41,brand:"Kawasaki",model:"Vulcan S ABS",year:2026,style:"Sport Cruiser",engine:"649cc P-Twin",engineCC:649,hp:61,torque:46,weight:502,seat:27.8,fuel:3.7,price:8149,msrp:"$8,149",faired:false,abs:true,rideModes:false,cruise:false,traction:false,display:"Analog",cooling:"Liquid",trans:"6-Speed",link:"https://www.kawasaki.com/en-us/motorcycle/vulcan/sport-cruiser/vulcan-s-abs",img:"https://images.unsplash.com/photo-1595854341625-f33ee10dbf94?w=800&q=80&fit=crop",desc:"All the Vulcan S goodness plus ABS for added confidence. Light handling, relaxed ergonomics, and excellent fuel economy."},
+{id:42,brand:"Kawasaki",model:"Eliminator",year:2026,style:"Entry Cruiser",engine:"451cc P-Twin",engineCC:451,hp:45,torque:31,weight:388,seat:27.0,fuel:3.2,price:6499,msrp:"$6,499",faired:false,abs:false,rideModes:false,cruise:false,traction:false,display:"LCD",cooling:"Liquid",trans:"6-Speed",link:"https://www.kawasaki.com/en-us/motorcycle/cruiser/eliminator",img:"https://images.unsplash.com/photo-1558980664-3a031cf67ea8?w=800&q=80&fit=crop",desc:"Modern urban cruiser with trellis frame and a compact 451cc parallel-twin. Accessible and affordable with classic cruiser proportions."}
+];
+
+const BRANDS=["All","Indian","Harley-Davidson","Triumph","Honda","Kawasaki"];
+const STYLES=["All","Bobber","Cruiser","Sport Cruiser","Faired Cruiser","Performance Cruiser","Power Cruiser","GT Cruiser","Chopper","Sport","Roadster","Entry Cruiser"];
+const BC={"Indian":"#c41e3a","Harley-Davidson":"#f26522","Triumph":"#1a73e8","Honda":"#cc0000","Kawasaki":"#6bba1e"};
+const TAGS={"Indian":"America's First Motorcycle Company · Est. 1901","Harley-Davidson":"Milwaukee Iron · Est. 1903","Triumph":"Hinckley, England · Est. 1902","Honda":"The Power of Dreams · Est. 1948","Kawasaki":"Let the Good Times Roll · Est. 1966"};
+
+let state={page:"showcase",brand:"All",style:"All",search:"",sort:"brand",sortDir:"asc",expanded:null};
+const maxHP=Math.max(...BIKES.map(b=>b.hp)),maxTorque=Math.max(...BIKES.map(b=>b.torque));
+
+function getFiltered(){
+  let f=BIKES.filter(b=>{
+    if(state.brand!=="All"&&b.brand!==state.brand)return false;
+    if(state.style!=="All"&&b.style!==state.style)return false;
+    if(state.search&&!`${b.brand} ${b.model} ${b.style} ${b.engine}`.toLowerCase().includes(state.search.toLowerCase()))return false;
+    return true;
+  });
+  f.sort((a,b)=>{let va=a[state.sort],vb=b[state.sort];if(typeof va==="string")va=va.toLowerCase();if(typeof vb==="string")vb=vb.toLowerCase();return va<vb?(state.sortDir==="asc"?-1:1):va>vb?(state.sortDir==="asc"?1:-1):0});
+  return f;
+}
+
+function showPage(p){state.page=p;document.getElementById("tab-showcase").className=p==="showcase"?"active":"";document.getElementById("tab-stats").className=p==="stats"?"active":"";document.getElementById("page-showcase").style.display=p==="showcase"?"":"none";document.getElementById("page-stats").style.display=p==="stats"?"":"none";render()}
+function setBrand(b){state.brand=b;state.expanded=null;render()}
+function setStyle(s){state.style=s;render()}
+function toggleSort(col){if(state.sort===col)state.sortDir=state.sortDir==="asc"?"desc":"asc";else{state.sort=col;state.sortDir="asc"}render()}
+function toggleExpand(id){state.expanded=state.expanded===id?null:id;render()}
+
+function render(){
+  state.search=document.getElementById("searchInput").value;
+  const bikes=getFiltered();
+  const active=state.brand!=="All"?state.brand:null;
+  const color=active?BC[active]:null;
+
+  // Backgrounds
+  BRANDS.filter(b=>b!=="All").forEach(b=>{document.getElementById("bg-"+b).className="brand-bg"+(active===b?" active":"")});
+  const wash=document.getElementById("brandWash");
+  wash.className="brand-wash"+(active?" active":"");
+  wash.style.background=active?`radial-gradient(ellipse at 50% 0%,${color}18 0%,transparent 60%),linear-gradient(180deg,${color}0a 0%,#0a0a0a 40%)`:"none";
+
+  // Brand hero
+  const hero=document.getElementById("brandHero");
+  if(active){hero.className="brand-hero active";document.getElementById("heroAccent").style.background=color;document.getElementById("heroName").style.backgroundImage=`linear-gradient(135deg,#fff 60%,${color})`;document.getElementById("heroName").textContent=active;document.getElementById("heroTag").textContent=TAGS[active]||""}
+  else hero.className="brand-hero";
+
+  // Count
+  document.getElementById("bikeCount").textContent=bikes.length;
+  document.getElementById("bikeCount").style.color=active?color:"#666";
+
+  // Pills
+  let ph="";BRANDS.forEach(b=>{const isA=state.brand===b;const c=BC[b]||"#fff";ph+=`<button class="pill${isA?" active":""}" style="${isA?`background:${c};color:${b==="Kawasaki"?"#000":"#fff"};border-color:transparent`:""}" onclick="setBrand('${b}')">${b}</button>`});
+  document.getElementById("brandPills").innerHTML=ph;
+
+  // Search box style
+  const si=document.getElementById("searchInput");
+  si.style.background=active?"rgba(19,19,19,.85)":"#131313";
+  si.style.borderColor=active?color+"33":"#1e1e1e";
+
+  if(state.page==="showcase")renderShowcase(bikes,active,color);
+  else renderStats(bikes,active,color);
+}
+
+function renderShowcase(bikes,active,color){
+  const grouped={};bikes.forEach(b=>{(grouped[b.brand]=grouped[b.brand]||[]).push(b)});
+  let h="";
+  Object.entries(grouped).forEach(([brand,bks])=>{
+    h+=`<section class="brand-section">`;
+    if(!active)h+=`<div class="brand-section-header"><div style="display:flex;align-items:center;gap:10px"><span style="display:inline-block;width:32px;height:3px;background:${BC[brand]||"#fff"};border-radius:2px"></span><span class="brand-section-name">${brand}</span></div></div>`;
+    h+=`<div class="bike-grid">`;
+    bks.forEach((b,i)=>{
+      const bc=BC[b.brand];
+      h+=`<div class="bike-card${active?" glass":""}" style="animation-delay:${i*80}ms;${active?`border-color:${bc}22`:""}">
+        <div class="bike-card-img"><img src="${b.img}" alt="${b.model}" onerror="this.src='https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=600&q=80'" loading="lazy"><div class="overlay"></div><div class="type-badge">${b.style}</div>${b.model.includes("RT")?`<div class="new-badge" style="background:${bc}">NEW</div>`:""}</div>
+        <div class="bike-card-body"><div class="bike-name">${b.model}</div><div class="bike-year">${b.year} · ${b.brand}</div><p class="bike-desc">${b.desc}</p>
+        <div class="bike-specs">${[["hp","HP","Power"],["torque","ft-lb","Torque"],["engineCC","cc","Engine"]].map(([k,u,l])=>`<div><div class="spec-val">${b[k]}<small>${u}</small></div><div class="spec-lbl">${l}</div></div>`).join("")}</div>
+        <div class="bike-price-row"><div><div class="price-val">${b.msrp}</div><div class="price-lbl">Starting MSRP</div></div><a href="${b.link}" target="_blank" rel="noopener" class="detail-link">Details →</a></div></div></div>`;
+    });
+    h+=`</div></section>`;
+  });
+  document.getElementById("showcaseContent").innerHTML=h;
+}
+
+function renderStats(bikes,active,color){
+  // Stat cards
+  if(bikes.length){
+    const avg=k=>Math.round(bikes.reduce((s,x)=>s+x[k],0)/bikes.length);
+    const sc=[{l:"Models",v:bikes.length,c:"#fff"},{l:"Avg HP",v:avg("hp"),c:"#f26522"},{l:"Max HP",v:Math.max(...bikes.map(x=>x.hp)),c:"#c41e3a"},{l:"Avg Torque",v:avg("torque")+" ft-lb",c:"#1a73e8"},{l:"Max Torque",v:Math.max(...bikes.map(x=>x.torque))+" ft-lb",c:"#1a73e8"},{l:"Avg Price",v:"$"+avg("price").toLocaleString(),c:"#6bba1e"},{l:"Lowest",v:"$"+Math.min(...bikes.map(x=>x.price)).toLocaleString(),c:"#6bba1e"},{l:"Avg CC",v:avg("engineCC")+"cc",c:"#888"}];
+    document.getElementById("statCards").innerHTML=sc.map(s=>`<div class="stat-card"><div class="stat-card-lbl">${s.l}</div><div class="stat-card-val" style="color:${s.c}">${s.v}</div></div>`).join("");
+  }
+  // Filters
+  let fh=`<span class="label">Filter:</span>`;
+  BRANDS.forEach(b=>{const isA=state.brand===b;fh+=`<button class="pill${isA?" active":""}" style="${isA?`background:${BC[b]||"#fff"};color:${b==="Kawasaki"?"#000":"#fff"};border-color:transparent`:""}" onclick="setBrand('${b}')">${b}</button>`});
+  fh+=`<div style="width:1px;height:20px;background:#222;margin:0 8px"></div>`;
+  fh+=`<select onchange="setStyle(this.value)">${STYLES.map(s=>`<option${state.style===s?" selected":""}>${s}</option>`).join("")}</select>`;
+  fh+=`<input placeholder="Search..." value="${state.search}" oninput="document.getElementById('searchInput').value=this.value;render()" style="margin-left:auto">`;
+  document.getElementById("statsFilters").innerHTML=fh;
+
+  // Table
+  const cols=[{k:"brand",l:"Brand"},{k:"model",l:"Model"},{k:"style",l:"Style"},{k:"engineCC",l:"CC"},{k:"hp",l:"HP"},{k:"torque",l:"Torque"},{k:"weight",l:"Weight"},{k:"seat",l:"Seat"},{k:"fuel",l:"Fuel"},{k:"price",l:"Price"}];
+  let th=`<thead><tr>${cols.map(c=>`<th class="${state.sort===c.k?"active":""}" onclick="toggleSort('${c.k}')">${c.l}${state.sort===c.k?(state.sortDir==="asc"?" ↑":" ↓"):""}</th>`).join("")}</tr></thead>`;
+  let tb="<tbody>";
+  bikes.forEach(b=>{
+    const bc=BC[b.brand];
+    tb+=`<tr class="data-row" onclick="toggleExpand(${b.id})"><td><span class="brand-dot" style="background:${bc}"></span>${b.brand}</td><td style="font-weight:600">${b.model}</td><td style="color:#666">${b.style}</td><td style="font-family:'Bebas Neue'">${b.engineCC.toLocaleString()}</td><td><div style="font-family:'Bebas Neue'">${b.hp}</div><div class="stat-bar"><div class="stat-bar-fill" style="width:${(b.hp/maxHP)*100}%;background:${bc}"></div></div></td><td><div style="font-family:'Bebas Neue'">${b.torque}</div><div class="stat-bar"><div class="stat-bar-fill" style="width:${(b.torque/maxTorque)*100}%;background:${bc}"></div></div></td><td style="color:#888">${b.weight} lb</td><td style="color:#888">${b.seat}"</td><td style="color:#888">${b.fuel}g</td><td style="font-family:'Bebas Neue'">$${b.price.toLocaleString()}</td></tr>`;
+    if(state.expanded===b.id){
+      const specs=[["Engine",b.engine],["Displacement",b.engineCC.toLocaleString()+"cc"],["Horsepower",b.hp+" hp"],["Torque",b.torque+" ft-lb"],["Weight",b.weight+" lbs"],["Seat Height",b.seat+'"'],["Fuel Capacity",b.fuel+" gal"],["Transmission",b.trans],["Cooling",b.cooling],["Display",b.display],["ABS",b.abs?"Yes":"No"],["Ride Modes",b.rideModes?"Yes":"No"],["Cruise Control",b.cruise?"Yes":"No"],["Traction Control",b.traction?"Yes":"No"],["Fairing",b.faired?"Yes":"No"]];
+      tb+=`<tr class="expanded-row"><td colspan="10"><div class="expanded-inner"><div><img src="${b.img}" alt="${b.model}" onerror="this.src='https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=400&q=80'"></div><div><div class="expanded-name">${b.year} ${b.brand} ${b.model}</div><p class="expanded-desc">${b.desc}</p><div class="expanded-specs">${specs.map(([l,v])=>`<div class="expanded-spec"><div class="expanded-spec-lbl">${l}</div><div class="expanded-spec-val" style="color:${v==="Yes"?bc:v==="No"?"#444":"#ccc"}">${v}</div></div>`).join("")}</div><a href="${b.link}" target="_blank" rel="noopener" class="expanded-link" style="border:1px solid ${bc};color:${bc}">View on ${b.brand} →</a></div></div></td></tr>`;
+    }
+  });
+  tb+="</tbody>";
+  document.getElementById("dataTable").innerHTML=th+tb;
+}
+
+// Init
+render();
+</script>
+</body>
+</html>

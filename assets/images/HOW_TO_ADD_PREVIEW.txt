@@ -1,0 +1,9 @@
+Add a screenshot of your site here named "preview.png" for the README.
+
+To take a screenshot:
+1. Open index.html in Chrome
+2. Press F12 to open DevTools
+3. Click the device toolbar icon (or Ctrl+Shift+M)
+4. Set to 1280x800
+5. Right-click the page → "Capture screenshot"
+6. Save as preview.png in this folder
